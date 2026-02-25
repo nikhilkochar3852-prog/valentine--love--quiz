@@ -1,0 +1,197 @@
+:root {
+  --primary: #ff3d77;
+  --secondary: #ff8fab;
+  --soft-bg: rgba(255,255,255,0.65);
+  --dark-text: #2d2d2d;
+  --glass-border: rgba(255,255,255,0.4);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  background: linear-gradient(-45deg, #ffe6f0, #ffd6e8, #fff0f6, #ffeaf4);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating Hearts */
+body::before {
+  content: "💖 💘 💕 💗 💞";
+  position: fixed;
+  font-size: 22px;
+  opacity: 0.15;
+  width: 100%;
+  height: 100%;
+  animation: floatHearts 25s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatHearts {
+  from { transform: translateY(100%); }
+  to { transform: translateY(-120%); }
+}
+
+/* Main Card */
+.card {
+  width: 92%;
+  max-width: 440px;
+  padding: 35px;
+  border-radius: 30px;
+  background: var(--soft-bg);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 40px 80px rgba(255, 61, 119, 0.15);
+  text-align: center;
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(40px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.hidden {
+  display: none;
+}
+
+/* Headings */
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 19px;
+  color: var(--dark-text);
+  margin: 25px 0;
+}
+
+/* Premium Buttons */
+.primary-btn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  color: white;
+  padding: 15px 26px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.35s ease;
+  box-shadow: 0 10px 25px rgba(255, 61, 119, 0.3);
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(255, 61, 119, 0.5);
+}
+
+/* Options */
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.option:hover {
+  background: linear-gradient(135deg, #ffe6ef, #ffd6e8);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 105, 135, 0.2);
+}
+
+/* Progress */
+.progress-wrapper {
+  margin-bottom: 18px;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 7px;
+  background: #f8d7e3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.4s ease;
+}
+
+/* Floating Controls */
+.floating-controls {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.floating-controls button {
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 10px 25px rgba(255, 61, 119, 0.4);
+  transition: all 0.3s ease;
+}
+
+.floating-controls button:hover {
+  transform: scale(1.15) rotate(8deg);
+}
+
+/* Result Animations */
+#result h1 {
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}

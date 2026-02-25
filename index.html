@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How Well Do You Know Your Ruhu 💖</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Premium Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Animated Background -->
+  <div class="background-glow"></div>
+
+  <!-- Music -->
+  <audio id="bgMusic" preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Controls -->
+  <div class="floating-controls">
+    <button id="musicBtn" title="Music">🎵</button>
+    <button id="shareBtn" title="Share">📤</button>
+  </div>
+
+  <!-- Main Card -->
+  <main class="card">
+
+    <!-- Welcome -->
+    <section id="welcome">
+      <h1 class="main-title">How Well Do You Know Your Ruhu 💖</h1>
+      <p class="subtitle">A tiny romantic test made with love 😌</p>
+      <button class="primary-btn" id="startBtn">
+        Start the Love Test →
+      </button>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="hidden">
+
+      <div class="progress-wrapper">
+        <div class="progress-text" id="progress"></div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <h2 id="question"></h2>
+      <div id="options" class="options-container"></div>
+
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="hidden"></section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
